@@ -279,7 +279,6 @@ jobs:
           resize2fs rootfs.img -M
           mkdir -p ./images
           mv ./rootfs.img ./images/
-          cp ./fastboot-script/alohauefi.img ./images/alohauefi.img
 
           # 2. Setup EFI directory
           mkdir -p ./efi
@@ -332,11 +331,11 @@ jobs:
           retention-days: 90
           compression-level: 5
 
-      - name: Upload Aloha UEFI Artifact
+      - name: Upload UEFI boot image artifact
         uses: actions/upload-artifact@v7
         with:
           name: nabu-aloha-uefi
-          path: ./fastboot-script/alohauefi.img
+          path: ./DBKP/uefi.img
           retention-days: 90
           compression-level: 5
 

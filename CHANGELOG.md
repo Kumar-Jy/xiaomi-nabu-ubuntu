@@ -4,6 +4,20 @@ All notable changes to **Ubuntu Linux for Xiaomi Pad 5 (nabu)** are documented h
 
 ---
 
+## [Build 2026-11-28] - Kernel 7.3.6-1
+
+### ⚙️ Kernel & Platform
+- Updated kernel tracking to **Linux 7.3.6-1**:
+  - **Packaging:** Synchronized `linux-image-*` and `linux-headers-*` 7.3.6-1 packages from the `[nabu-pkgs]` APT repository.
+  - **Fallback:** Updated fallback kernel version to 7.3.6.
+
+### 🧩 Installer
+- Replaced `SM8150_EFI.fd` and moved the UEFI boot image to `DBKP/uefi.img`.
+- Secure Boot temporarily flashes `uefi.img`; WinPE keeps stock boot as failure fallback, then flashes patched boot after setup.
+- Normalized `efi` and boot-image staging through single source directories.
+
+---
+
 ## [Build 2026-11-22] - Kernel 7.3.5-4 & Iris VP9 Hardware Decode
 
 ### ⚙️ Kernel & Platform

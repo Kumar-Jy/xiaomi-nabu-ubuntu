@@ -91,6 +91,7 @@ If your device doesn't have the required `esp` and `linux` partitions:
    - Extracts the Ubuntu rootfs image directly to the partition.
    - Sets up the ESP partition with rEFInd bootloader, GopRotate driver, and Ubuntu UKIs.
    - Patches the Android `boot` partition with DualBootKernelPatcher (DBKP) + UEFI payload.
+   - Secure Boot: temporarily boots `uefi.img`; stock boot is the failure fallback, then patched boot is flashed on success.
 5. Tap **Reboot > System**.
 
 ---
@@ -111,13 +112,13 @@ This method flashes Ubuntu as the sole operating system on your tablet directly 
      chmod +x flash-linux.sh
      ./flash-linux.sh
      ```
-   The script detects single-boot mode automatically, flashes Aloha UEFI (`alohauefi.img`) to `boot_ab`, formats/erases, and flashes `rootfs.img` to `userdata` and `esp.img` to `cust`.
+   The script detects single-boot mode automatically, flashes `DBKP/uefi.img` to `boot_ab`, formats/erases, and flashes `rootfs.img` to `userdata` and `esp.img` to `cust`.
 
 ##### 🛠️ Manual Fastboot Commands (Single-Boot)
 If you prefer running the commands manually:
 ```bash
-# 1. Flash Aloha UEFI to the boot partition (both slots)
-fastboot flash boot_ab images/alohauefi.img
+# 1. Flash UEFI image to the boot partition (both slots)
+fastboot flash boot_ab DBKP/uefi.img
 
 # 2. Flash ESP to the cust partition
 fastboot flash cust images/esp.img
@@ -129,7 +130,7 @@ fastboot flash userdata images/rootfs.img
 fastboot reboot
 ```
 > [!NOTE]
-> `alohauefi.img` is included directly in the installer `images/` directory and fastboot package, and is also available as a standalone download from GitHub Releases.
+> `uefi.img` is included in the installer `DBKP/` directory and is also available as a standalone download from GitHub Releases.
 
 #### Dual-Boot / Triple-Boot (Existing `linux` and `esp` Partitions)
 If you have already partitioned your tablet with dedicated `linux` and `esp` partitions:

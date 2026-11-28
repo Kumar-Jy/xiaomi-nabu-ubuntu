@@ -62,8 +62,8 @@ jobs:
           BUILD_DATE=$(date -d "$CREATED" +%d.%m.%Y 2>/dev/null || date +%d.%m.%Y)
 
           # Detect kernel version from nabu-pkgs APT release
-          KERNEL_VER=$(curl -s https://api.github.com/repos/Kumar-Jy/nabu-pkgs/releases/tags/ubuntu | jq -r '.assets[] | select(.name | startswith("linux-image-") and (contains("dbg") | not)) | .name' 2>/dev/null | head -n1 | sed -n 's/.*linux-image-\([0-9]\+\.[0-9]\+[^_]*\).*/\1/p' || echo "7.3.5")
-          [ -z "$KERNEL_VER" ] && KERNEL_VER="7.3.5"
+          KERNEL_VER=$(curl -s https://api.github.com/repos/Kumar-Jy/nabu-pkgs/releases/tags/ubuntu | jq -r '.assets[] | select(.name | startswith("linux-image-") and (contains("dbg") | not)) | .name' 2>/dev/null | head -n1 | sed -n 's/.*linux-image-\([0-9]\+\.[0-9]\+[^_]*\).*/\1/p' || echo "7.3.6")
+          [ -z "$KERNEL_VER" ] && KERNEL_VER="7.3.6"
 
           mkdir -p release-files
 
@@ -89,9 +89,9 @@ jobs:
             rm -rf ./tmp-refind
           fi
 
-          # 1b. Copy Aloha UEFI image
-          if [ -f fastboot-script/alohauefi.img ]; then
-            cp fastboot-script/alohauefi.img release-files/alohauefi.img
+          # 1b. Copy UEFI boot image
+          if [ -f DBKP/uefi.img ]; then
+            cp DBKP/uefi.img release-files/uefi.img
           fi
 
           # 2. Generate get-ubuntu.sh download script
@@ -131,7 +131,7 @@ jobs:
 
           > **Attached Release Assets:**
           > - \`nabu-ubuntu-rEFInd.zip\` — Multi-boot UEFI bootloader only (TWRP flashable)
-          > - \`alohauefi.img\` — Aloha UEFI boot image for single-boot / fastboot flashing
+          > - \`uefi.img\` — UEFI boot image for single-boot / fastboot flashing
           > - \`get-ubuntu.sh\` — Direct CLI download script (\`curl -fL ...\`)
 
           ---
@@ -148,7 +148,7 @@ jobs:
           1. Extract \`ubuntu-nabu-installer.zip\` on your computer.
           2. Reboot tablet into Fastboot mode (\`Power + Volume Down\`).
           3. Run \`./flash-linux.sh\` (Linux/macOS) or \`flash-linux.bat\` (Windows).
-             *(Or manual fastboot: \`fastboot flash boot_ab images/alohauefi.img\`, \`fastboot flash cust images/esp.img\`, \`fastboot flash userdata images/rootfs.img\`, \`fastboot reboot\`)*
+             *(Or manual fastboot: \`fastboot flash boot_ab DBKP/uefi.img\`, \`fastboot flash cust images/esp.img\`, \`fastboot flash userdata images/rootfs.img\`, \`fastboot reboot\`)*
 
           ### Method 2: Hybrid-TWRP (On-Device)
           1. Boot into [Hybrid-TWRP](https://github.com/Kumar-Jy/twrp_device_xiaomi_nabu/releases/tag/mod-hybrid).
