@@ -4,6 +4,15 @@ All notable changes to **Ubuntu Linux for Xiaomi Pad 5 (nabu)** are documented h
 
 ---
 
+## [Build 2026-12-02] - Kernel 7.3.7-0
+
+### ⚙️ Kernel & Platform
+- Updated kernel tracking to **Linux 7.3.7-0**:
+  - **Packaging:** Synchronized `linux-image-*` and `linux-headers-*` 7.3.7-0 packages from the `[nabu-pkgs]` APT repository.
+  - **Fallback:** Updated fallback kernel version to 7.3.7.
+
+---
+
 ## [Build 2026-11-28] - Kernel 7.3.6-1
 
 ### ⚙️ Kernel & Platform
