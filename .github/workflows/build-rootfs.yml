@@ -74,6 +74,8 @@ jobs:
           # Setup Config Files & Fixes
           sudo mkdir -p rootdir/var/lib/gdm3/.config
           sudo mkdir -p rootdir/etc/skel/.config/dconf
+          sudo mkdir -p rootdir/etc/skel/.config/vlc
+          sudo mkdir -p rootdir/etc/skel/.config/mpv
           sudo mkdir -p rootdir/etc/apt/preferences.d
           sudo mkdir -p rootdir/etc/apt/keyrings
           sudo mkdir -p rootdir/etc/apt/sources.list.d
@@ -90,6 +92,8 @@ jobs:
           sudo cp root-setup-files/monitors.xml rootdir/etc/skel/.config/monitors.xml
           sudo cp root-setup-files/console-setup rootdir/etc/default/console-setup
           sudo cp root-setup-files/user rootdir/etc/skel/.config/dconf/
+          sudo cp root-setup-files/vlcrc rootdir/etc/skel/.config/vlc/vlcrc
+          sudo cp root-setup-files/mpv.conf rootdir/etc/skel/.config/mpv/mpv.conf
           sudo cp root-setup-files/bash_aliases rootdir/etc/skel/.bash_aliases
           sudo cp root-setup-files/no-kdump.pref rootdir/etc/apt/preferences.d/no-kdump.pref
           sudo cp root-setup-files/nabu-sensors.pref rootdir/etc/apt/preferences.d/nabu-sensors.pref

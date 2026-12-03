@@ -28,7 +28,6 @@ echo            Welcome to WinInstaller for %devicename%
 echo ============================================================
 echo(
 if not exist "%~dp0boot.img" echo boot.img not found for Android recovery fallback. & exit /b 1
-if not exist "%~dp0stockboot.img" echo stockboot.img not found for failure fallback. & exit /b 1
 if not exist "%~dp0sta.exe" echo sta.exe not found for Android recovery fallback. & exit /b 1
 
 echo Flashing stock boot as failure fallback...
@@ -105,7 +104,6 @@ echo ==========================================================
 echo Installation completed. Rebooting into Windows in 5 seconds.
 echo Script written by @Kumar_Jy, and @bibarub
 echo ==========================================================
-echo(
 echo Restoring patched boot image...
 "%~dp0sta.exe" -p "%~dp0boot.img" -n || goto fail
 echo(
@@ -116,10 +114,10 @@ rmdir /s /q "%~dp0" & wpeutil reboot
 exit
 
 :fail
-echo Installation failed. Force reboot into stock boot image.
-echo Take a picture of the error, force reboot and ask for help on Telegram @wininstaller or @woahelperchat
+echo Installation failed. Take a picture of the error,
+echo force reboot and ask for help on Telegram
 pause
-exit /b 1
+
 :addbootentry
 bcdboot %~1\Windows /s S: /f UEFI || exit /b 1
 if not "%secureboot%"=="TRUE" (
