@@ -171,6 +171,7 @@ jobs:
           apt install -y nabu-tablet-mode nabu-autobrightness nabu-torch nabu-pmac camera-studio
           apt install -y iris-vaapi
           apt install -y libcamera-tools gstreamer1.0-libcamera libspa-0.2-libcamera v4l-utils || echo "WARNING: optional camera packages failed" >&2
+          apt install -y camera-bridge || echo "WARNING: optional camera bridge failed" >&2
           apt install -y gnome-software gnome-software-plugin-snap || echo "WARNING: optional gnome-software packages failed" >&2
           # Pick the newest non-dbg kernel the nabu repo currently publishes.
           # Do not hardcode a kernel series: a future 7.4/7.5 upload is picked up
@@ -243,7 +244,8 @@ jobs:
           # required package (they used to be installed with '|| true').
           for pkg in xiaomi-nabu-firmware xiaomi-nabu-alsa hexagonrpcd libssc \
                      iio-sensor-proxy nabu-tablet-mode nabu-autobrightness \
-                     nabu-torch nabu-pmac iris-vaapi "linux-image-\$KERNEL_VER"; do
+                     nabu-torch nabu-pmac iris-vaapi camera-bridge \
+                     "linux-image-\$KERNEL_VER"; do
             dpkg -s "\$pkg" >/dev/null 2>&1 || { echo "ERROR: required package \$pkg is not installed" >&2; exit 1; }
           done
           dpkg -s ubuntu-desktop >/dev/null 2>&1 || { echo "ERROR: ubuntu-desktop is not installed" >&2; exit 1; }
