@@ -4,6 +4,20 @@ All notable changes to **Ubuntu Linux for Xiaomi Pad 5 (nabu)** are documented h
 
 ---
 
+## [Build 2026-12-16] - Kernel 7.3.9-0 & Iris 4K VP9 / Firefox .deb
+
+### ⚙️ Kernel & Platform
+- Updated kernel tracking to **Linux 7.3.9-0**:
+  - **Packaging:** Synchronized `linux-image-*` and `linux-headers-*` 7.3.9-0 packages from `[nabu-pkgs]` (with Iris VP9 11-DPB & close UAF fixes and legacy netfilter tables for Waydroid).
+  - **Fallback:** Updated fallback kernel version to `7.3.9`.
+- **Iris VA-API & Firefox 4K VP9:**
+  - Pre-configured Mozilla's native `.deb` APT repository (`mozilla.sources`, `Pin-Priority: 1000`) so `firefox` installs as a native `.deb` instead of the Ubuntu Snap, enabling `iris-vaapi` (`0.2.0-6`) hardware VP9 decode out of the box.
+- **UKI & DKMS Safety:**
+  - Installed `v4l2loopback-dkms` explicitly before `camera-bridge` in `build-rootfs.yml` so APT cannot pull in an unbootable `linux-image-*-nvidia` kernel.
+  - Updated `zz-update-uki` to skip kernels without `sm8150-xiaomi-nabu.dtb`.
+
+---
+
 ## [Build 2026-12-02] - Kernel 7.3.7-0
 
 ### ⚙️ Kernel & Platform

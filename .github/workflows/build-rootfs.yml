@@ -97,6 +97,9 @@ jobs:
           sudo cp root-setup-files/bash_aliases rootdir/etc/skel/.bash_aliases
           sudo cp root-setup-files/no-kdump.pref rootdir/etc/apt/preferences.d/no-kdump.pref
           sudo cp root-setup-files/nabu-sensors.pref rootdir/etc/apt/preferences.d/nabu-sensors.pref
+          sudo cp root-setup-files/mozilla.pref rootdir/etc/apt/preferences.d/mozilla
+          sudo cp root-setup-files/packages.mozilla.org.asc rootdir/etc/apt/keyrings/packages.mozilla.org.asc
+          sudo cp root-setup-files/mozilla.sources rootdir/etc/apt/sources.list.d/mozilla.sources
           sudo cp root-setup-files/61-dev-root.rules rootdir/etc/udev/rules.d/61-dev-root.rules
           sudo cp root-setup-files/60-dma-heap.rules rootdir/etc/udev/rules.d/60-dma-heap.rules
           sudo cp root-setup-files/60-media.rules rootdir/etc/udev/rules.d/60-media.rules
@@ -175,7 +178,16 @@ jobs:
           apt install -y nabu-tablet-mode nabu-autobrightness nabu-torch nabu-pmac camera-studio
           apt install -y iris-vaapi
           apt install -y libcamera-tools gstreamer1.0-libcamera libspa-0.2-libcamera v4l-utils || echo "WARNING: optional camera packages failed" >&2
-          apt install -y camera-bridge || echo "WARNING: optional camera bridge failed" >&2
+          # Install the real v4l2loopback DKMS provider before camera-bridge.
+          # The Ubuntu linux-image-*-nvidia packages also "Provide" this
+          # dependency; if APT picks one, the UKI hook creates an unbootable
+          # EFI/Ubuntu/*-nvidia.efi entry with no nabu DTB.
+          apt install -y --no-install-recommends v4l2loopback-dkms
+          apt install -y camera-bridge
+          if dpkg -l 'linux-image-*nvidia*' 2>/dev/null | grep -q '^ii'; then
+            echo "ERROR: an Ubuntu NVIDIA kernel was pulled in as a v4l2loopback-dkms provider" >&2
+            exit 1
+          fi
           apt install -y gnome-software gnome-software-plugin-snap || echo "WARNING: optional gnome-software packages failed" >&2
           # Pick the newest non-dbg kernel the nabu repo currently publishes.
           # Do not hardcode a kernel series: a future 7.4/7.5 upload is picked up

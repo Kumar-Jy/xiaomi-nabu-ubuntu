@@ -201,8 +201,8 @@ The pre-installed `.bash_aliases` provides shortcuts to save typing:
 ### Recommended Apps
 
 ```bash
-# Web browser
-sudo snap install firefox
+# Web browser (native Mozilla .deb for Iris VA-API hardware decode)
+sudo apt install firefox
 
 # Media player
 sudo apt install vlc

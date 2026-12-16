@@ -34,13 +34,18 @@ fi
 
 CMDLINE="root=PARTLABEL=$ROOT_LABEL rw fw_devlink=permissive"
 
-# Locate Device Tree (DTB)
+# Locate Device Tree (DTB). Only nabu kernels are bootable: generic Ubuntu
+# kernels (e.g. linux-image-*-nvidia, which can satisfy v4l2loopback-dkms)
+# do not ship sm8150-xiaomi-nabu.dtb, so never create an unusable UKI for them.
 DTB_FILE="/boot/dtb-$KVER"
 if [ ! -f "$DTB_FILE" ]; then
-    PKG_DTB=$(find "/usr/lib/linux-image-$KVER" -name "sm8150-xiaomi-nabu.dtb" 2>/dev/null | head -n 1)
+    PKG_DTB=$(find "/usr/lib/linux-image-$KVER" -type f -name "sm8150-xiaomi-nabu.dtb" 2>/dev/null | head -n 1)
     if [ -n "$PKG_DTB" ] && [ -f "$PKG_DTB" ]; then
         echo "zz-update-uki: Copying DTB from $PKG_DTB to $DTB_FILE"
         cp "$PKG_DTB" "$DTB_FILE"
+    else
+        echo "zz-update-uki: No sm8150-xiaomi-nabu.dtb for kernel $KVER; skipping non-nabu kernel." >&2
+        exit 0
     fi
 fi
 
@@ -60,9 +65,7 @@ UKIFY_ARGS=(
     --output "$TMP_EFI"
 )
 
-if [ -f "$DTB_FILE" ]; then
-    UKIFY_ARGS+=(--devicetree "$DTB_FILE")
-fi
+UKIFY_ARGS+=(--devicetree "$DTB_FILE")
 
 [ -f "$KERNEL_IMG" ] || { echo "zz-update-uki: ERROR: kernel image $KERNEL_IMG not found" >&2; exit 1; }
 
